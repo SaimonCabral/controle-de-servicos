@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d"><link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg"><title>Meu Controle de Serviços</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17221b;background:#f3f6f3}
+*{box-sizing:border-box}body{margin:0}header{background:#14532d;color:white;padding:18px 16px;position:sticky;top:0;z-index:2}
+h1{font-size:20px;margin:0}header small{opacity:.85}.wrap{max-width:760px;margin:auto;padding:14px}
+nav{display:flex;gap:7px;overflow:auto;margin:10px 0 16px}
+nav button,.btn{border:0;border-radius:10px;padding:10px 13px;background:#e1eae3;color:#174329;font-weight:650;white-space:nowrap}
+nav button.active,.primary{background:#176336;color:white}
+.card{background:white;border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 1px 5px #183b2012}
+h2{font-size:18px;margin:4px 0 12px}h3{font-size:15px;margin:0 0 8px}
+.muted{color:#68766c;font-size:13px}.total{font-size:32px;font-weight:750;color:#176336}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd7ce;border-radius:9px;font:inherit;background:white;margin:5px 0 10px}
+label{font-size:13px;font-weight:650}textarea{min-height:75px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item{border-top:1px solid #e8eee9;padding:12px 0}.count{font-size:20px;font-weight:700;min-width:35px;text-align:center}
+button{cursor:pointer}.small{padding:7px 11px}.danger{background:#fae6e3;color:#9d2619}.pill{font-size:12px;background:#edf4ee;padding:4px 8px;border-radius:20px}
+.hidden{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+.notice{background:#fff8df;padding:11px;border-radius:10px;font-size:13px;line-height:1.4}
+</style></head>
+<body>
+<header><h1>Meu Controle de Serviços</h1><small>Registros de trabalho • funciona offline neste aparelho</small></header>
+<main class="wrap">
+<nav>
+<button class="active" data-tab="contadores">Contadores</button><button data-tab="registros">Registros</button><button data-tab="agenda">Agenda</button><button data-tab="relatorios">Relatórios</button><button data-tab="ajustes">Backup</button>
+</nav>
+<section id="contadores">
+<div class="card"><div class="muted">Categorias cadastradas</div><div class="total" id="categoryCount">0</div><div class="muted">Os totais são separados por categoria.</div></div>
+<div class="card"><h2>Nova categoria</h2><form id="categoryForm"><label>Nome da categoria</label><input id="categoryName" required placeholder="Ex.: Sinalização vertical"><button class="btn primary">Criar categoria</button></form></div>
+<div id="categoryList"></div>
+</section>
+<section id="registros" class="hidden">
+<div class="card"><h2>Novo registro</h2>
+<form id="recordForm">
+<label>Categoria</label><select id="recordCategory" required></select>
+<label>Subcategoria / serviço</label><select id="recordSubcategory" required></select>
+<label>Data</label><input id="recordDate" type="date" required>
+<label>Rua / local</label><input id="recordStreet" placeholder="Nome da rua">
+<label>Trecho</label><input id="recordSegment" placeholder="Entre quais pontos?">
+<label>Quantidade</label><input id="recordQty" type="number" min="1" value="1" required>
+<label>Observação individual</label><textarea id="recordNote" placeholder="Detalhes deste serviço"></textarea>
+<button class="btn primary">Salvar registro</button></form></div><div id="recordList"></div>
+</section>
+<section id="agenda" class="hidden">
+<div class="card"><h2>Novo compromisso / lembrete</h2><form id="eventForm">
+<label>Data</label><input id="eventDate" type="date" required><label>Descrição</label><input id="eventTitle" required placeholder="Ex.: Instalar placas na Rua X">
+<label>Observação</label><textarea id="eventNote" placeholder="Detalhes adicionais"></textarea><button class="btn primary">Salvar lembrete</button></form>
+<p class="muted">Os lembretes ficam guardados no aparelho. Esta versão ainda não envia notificações automáticas em segundo plano.</p></div><div id="eventList"></div>
+</section>
+<section id="relatorios" class="hidden"><div class="card"><h2>Totais por categoria</h2><div id="totals"></div></div><div class="card"><h2>Exportar relatório</h2><p class="muted">Baixe os registros em CSV (abre no Excel) ou gere uma versão para imprimir/salvar como PDF.</p><div class="actions"><button class="btn primary" id="csvBtn">Exportar planilha CSV</button><button class="btn" id="printBtn">Imprimir / PDF</button></div></div></section>
+<section id="ajustes" class="hidden"><div class="card"><h2>Backup dos dados</h2><p class="muted">Faça uma cópia de segurança do cadastro, registros e agenda. Guarde o arquivo em local seguro.</p><div class="actions"><button class="btn primary" id="backupBtn">Baixar backup</button><label class="btn" style="text-align:center">Restaurar backup<input id="restoreFile" type="file" accept="application/json" hidden></label></div><p class="notice">Importante: esta primeira versão salva os dados somente neste navegador/aparelho. Login Google e sincronização na nuvem ainda precisam ser configurados.</p></div></section>
+</main>
+<script src="app.js"></script>
+</body></html>

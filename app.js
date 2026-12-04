@@ -1,0 +1,34 @@
+const KEY='controle-servicos-v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"categories":[],"records":[],"events":[]}');
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+$('recordDate').value=today(); $('eventDate').value=today();
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sumFor(cat,sub){return db.records.filter(r=>r.cat===cat&&(!sub||r.sub===sub)).reduce((n,r)=>n+Number(r.qty),0)}
+function render(){
+ $('categoryCount').textContent=db.categories.length;
+ $('categoryList').innerHTML=db.categories.map(c=>`<div class="card"><div class="between"><div><h2>${esc(c.name)}</h2><span class="pill">Total: ${sumFor(c.id)}</span></div><button class="btn danger small" onclick="deleteCategory('${c.id}')">Excluir</button></div><form onsubmit="addSub(event,'${c.id}')"><div class="row"><input name="sub" required placeholder="Nova subcategoria / serviço"><button class="btn primary">Adicionar</button></div></form>${c.subs.map(s=>`<div class="item between"><div><b>${esc(s.name)}</b><div class="muted">Total: ${sumFor(c.id,s.id)}</div></div><button class="btn small" onclick="quickRecord('${c.id}','${s.id}')">+ Registrar</button></div>`).join('')||'<p class="muted">Ainda não há subcategorias.</p>'}</div>`).join('')||'<p class="muted">Crie sua primeira categoria acima.</p>';
+ const opts=db.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+ $('recordCategory').innerHTML=opts; updateSubs();
+ $('totals').innerHTML=db.categories.map(c=>`<div class="item between"><b>${esc(c.name)}</b><strong>${sumFor(c.id)}</strong></div>`).join('')||'<p class="muted">Sem dados ainda.</p>';
+ $('recordList').innerHTML=[...db.records].reverse().slice(0,30).map(r=>{let c=db.categories.find(x=>x.id===r.cat),s=c?.subs.find(x=>x.id===r.sub);return `<div class="card"><div class="between"><b>${esc(s?.name||'Serviço removido')}</b><span class="pill">${esc(r.date)}</span></div><div>${esc(c?.name||'Categoria removida')} • Quantidade: ${r.qty}</div><div class="muted">${esc(r.street)} ${esc(r.segment)}</div><p>${esc(r.note)}</p><button class="btn danger small" onclick="deleteRecord('${r.id}')">Excluir registro</button></div>`}).join('');
+ $('eventList').innerHTML=[...db.events].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<div class="card"><div class="between"><b>${esc(e.title)}</b><span class="pill">${esc(e.date)}</span></div><p>${esc(e.note)}</p><button class="btn danger small" onclick="deleteEvent('${e.id}')">Excluir</button></div>`).join('')||'<p class="muted">Nenhum lembrete cadastrado.</p>';
+}
+function updateSubs(){let c=db.categories.find(x=>x.id===$('recordCategory').value);$('recordSubcategory').innerHTML=(c?.subs||[]).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}
+$('recordCategory').addEventListener('change',updateSubs);
+$('categoryForm').onsubmit=e=>{e.preventDefault();let name=$('categoryName').value.trim();if(!name)return;db.categories.push({id:crypto.randomUUID(),name,subs:[]});$('categoryName').value='';save()};
+window.addSub=(e,id)=>{e.preventDefault();let c=db.categories.find(x=>x.id===id),name=e.target.sub.value.trim();if(c&&name){c.subs.push({id:crypto.randomUUID(),name});save()}};
+window.deleteCategory=id=>{if(confirm('Excluir categoria e seus registros?')){db.categories=db.categories.filter(c=>c.id!==id);db.records=db.records.filter(r=>r.cat!==id);save()}};
+window.quickRecord=(cat,sub)=>{$('recordCategory').value=cat;updateSubs();$('recordSubcategory').value=sub;$('recordDate').value=today();document.querySelector('[data-tab="registros"]').click();$('recordStreet').focus()};
+$('recordForm').onsubmit=e=>{e.preventDefault();db.records.push({id:crypto.randomUUID(),cat:$('recordCategory').value,sub:$('recordSubcategory').value,date:$('recordDate').value,street:$('recordStreet').value,segment:$('recordSegment').value,qty:Number($('recordQty').value),note:$('recordNote').value});$('recordForm').reset();$('recordDate').value=today();$('recordQty').value=1;save()};
+window.deleteRecord=id=>{if(confirm('Excluir este registro?')){db.records=db.records.filter(r=>r.id!==id);save()}};
+$('eventForm').onsubmit=e=>{e.preventDefault();db.events.push({id:crypto.randomUUID(),date:$('eventDate').value,title:$('eventTitle').value,note:$('eventNote').value});$('eventForm').reset();$('eventDate').value=today();save()};
+window.deleteEvent=id=>{db.events=db.events.filter(e=>e.id!==id);save()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab))});
+$('csvBtn').onclick=()=>{let rows=[['Data','Categoria','Serviço','Quantidade','Rua','Trecho','Observação'],...db.records.map(r=>{let c=db.categories.find(x=>x.id===r.cat),s=c?.subs.find(x=>x.id===r.sub);return [r.date,c?.name||'',s?.name||'',r.qty,r.street,r.segment,r.note]})];let csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'relatorio-servicos.csv')};
+$('printBtn').onclick=()=>{let w=window.open('','_blank');if(!w){alert('Permita pop-ups para gerar o relatório.');return}w.document.write(`<html><meta charset="utf-8"><title>Relatório de serviços</title><style>body{font:14px Arial;padding:25px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:7px;text-align:left}h1{font-size:20px}</style><h1>Relatório de serviços</h1><p>Gerado em ${today()}</p><table><tr><th>Data</th><th>Categoria</th><th>Serviço</th><th>Qtd.</th><th>Rua</th><th>Trecho</th><th>Observação</th></tr>${db.records.map(r=>{let c=db.categories.find(x=>x.id===r.cat),s=c?.subs.find(x=>x.id===r.sub);return `<tr>${[r.date,c?.name||'',s?.name||'',r.qty,r.street,r.segment,r.note].map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`}).join('')}</table></html>`);w.document.close();w.print()};
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('backupBtn').onclick=()=>download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'backup-controle-servicos.json');
+$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.categories)||!Array.isArray(x.records)||!Array.isArray(x.events))throw Error();db=x;save();alert('Backup restaurado.')}catch{alert('Arquivo de backup inválido.')}e.target.value=''};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();

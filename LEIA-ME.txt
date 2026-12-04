@@ -1,0 +1,33 @@
+MEU CONTROLE DE SERVIÇOS — PRIMEIRA VERSÃO
+
+O que já funciona:
+- Criar categorias e subcategorias livremente.
+- Registrar quantidade, data, rua, trecho e observação individual.
+- Contadores separados por categoria e subcategoria.
+- Agenda simples de compromissos.
+- Exportar CSV (abre no Excel/planilhas).
+- Imprimir ou salvar o relatório como PDF pelo navegador.
+- Backup e restauração em arquivo JSON.
+- Cache para uso offline depois de abrir/carregar o app uma primeira vez.
+
+Limitações importantes desta versão:
+- Os dados ficam somente no armazenamento local deste navegador/aparelho.
+- Login Google e sincronização Firebase ainda NÃO estão configurados.
+- Lembretes ainda não enviam notificações automáticas.
+- Não é um APK nativo. É um PWA (aplicativo web instalável).
+
+Como instalar:
+1. Hospede os arquivos em um endereço HTTPS (por exemplo, hospedagem estática).
+2. Abra o endereço no Chrome do Android.
+3. Menu ⋮ > Instalar aplicativo ou Adicionar à tela inicial.
+4. Abra o app instalado. Para o modo offline, carregue-o uma primeira vez com internet.
+
+Faça backups frequentes em Backup > Baixar backup.
+Não apague os dados do navegador antes de exportar um backup.
+
+Próximas etapas para publicar uma versão com nuvem:
+- Criar/configurar projeto Firebase.
+- Ativar autenticação Google.
+- Configurar Firestore e regras de segurança para acesso somente do proprietário.
+- Implementar sincronização e tratamento de conflitos.
+- Hospedar o PWA em HTTPS e testar no aparelho real.
