@@ -1,16 +1,10 @@
 {
   "name": "Meu Controle de Serviços",
-  "short_name": "Controle Serviços",
+  "short_name": "Meus Serviços",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f3f6f3",
-  "theme_color": "#14532d",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#f3f6f8",
+  "theme_color": "#123b5d",
+  "description": "Controle local de serviços, fotografias e relatórios.",
+  "icons": []
 }

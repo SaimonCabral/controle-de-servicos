@@ -1,33 +1,38 @@
-MEU CONTROLE DE SERVIÇOS — PRIMEIRA VERSÃO
+MEU CONTROLE DE SERVIÇOS 2.0
 
-O que já funciona:
-- Criar categorias e subcategorias livremente.
-- Registrar quantidade, data, rua, trecho e observação individual.
-- Contadores separados por categoria e subcategoria.
-- Agenda simples de compromissos.
-- Exportar CSV (abre no Excel/planilhas).
-- Imprimir ou salvar o relatório como PDF pelo navegador.
-- Backup e restauração em arquivo JSON.
-- Cache para uso offline depois de abrir/carregar o app uma primeira vez.
+ESTA VERSÃO
+- Aplicativo web instalável (PWA), com funcionamento offline após o primeiro carregamento.
+- Banco de dados local IndexedDB.
+- Cadastro e edição de serviços.
+- Fotos de ANTES e DEPOIS no mesmo registro, com legendas.
+- Pesquisa e filtros.
+- Categorias e subcategorias.
+- Backup completo em JSON, incluindo fotografias, e restauração.
+- Relatórios para impressão/Salvar como PDF.
+- Exportação CSV que pode ser aberta no Excel.
 
-Limitações importantes desta versão:
-- Os dados ficam somente no armazenamento local deste navegador/aparelho.
-- Login Google e sincronização Firebase ainda NÃO estão configurados.
-- Lembretes ainda não enviam notificações automáticas.
-- Não é um APK nativo. É um PWA (aplicativo web instalável).
+IMPORTANTE SOBRE OS DADOS
+Os registros ficam no navegador/aparelho. Não há login, nuvem ou sincronização automática.
+Faça backups periódicos e guarde uma cópia fora do aparelho. Limpar os dados do navegador,
+desinstalar o navegador ou perder o aparelho pode apagar os registros locais.
 
-Como instalar:
-1. Hospede os arquivos em um endereço HTTPS (por exemplo, hospedagem estática).
-2. Abra o endereço no Chrome do Android.
-3. Menu ⋮ > Instalar aplicativo ou Adicionar à tela inicial.
-4. Abra o app instalado. Para o modo offline, carregue-o uma primeira vez com internet.
+PUBLICAÇÃO NO GITHUB PAGES
+1. Descompacte este ZIP.
+2. Abra o repositório do projeto no GitHub.
+3. Envie/substitua os arquivos da raiz pelos arquivos desta pasta:
+   index.html, styles.css, app.js, manifest.json, sw.js e LEIA-ME.txt.
+4. Aguarde a atualização do GitHub Pages.
+5. Abra o endereço do aplicativo no celular e atualize a página.
+6. Para instalar, use o menu do navegador e escolha "Adicionar à tela inicial".
 
-Faça backups frequentes em Backup > Baixar backup.
-Não apague os dados do navegador antes de exportar um backup.
+TESTES RECOMENDADOS ANTES DE USAR
+- Cadastre um serviço sem fotos.
+- Cadastre outro com fotos de antes e depois.
+- Edite os dados e as legendas.
+- Faça backup e restaure o arquivo.
+- Gere um relatório e salve como PDF.
+- Teste abrir o app sem internet depois de carregado.
 
-Próximas etapas para publicar uma versão com nuvem:
-- Criar/configurar projeto Firebase.
-- Ativar autenticação Google.
-- Configurar Firestore e regras de segurança para acesso somente do proprietário.
-- Implementar sincronização e tratamento de conflitos.
-- Hospedar o PWA em HTTPS e testar no aparelho real.
+OBSERVAÇÃO
+Esta é uma primeira versão reconstruída. O PDF usa a função de impressão do navegador.
+A qualidade da experiência pode variar entre navegadores e celulares.

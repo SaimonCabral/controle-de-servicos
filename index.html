@@ -1,58 +1,128 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14532d"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg"><title>Meu Controle de Serviços</title>
-<style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17221b;background:#f3f6f3}
-*{box-sizing:border-box}body{margin:0}header{background:#14532d;color:white;padding:18px 16px;position:sticky;top:0;z-index:2}
-h1{font-size:20px;margin:0}header small{opacity:.85}.wrap{max-width:760px;margin:auto;padding:14px}
-nav{display:flex;gap:7px;overflow:auto;margin:10px 0 16px}
-nav button,.btn{border:0;border-radius:10px;padding:10px 13px;background:#e1eae3;color:#174329;font-weight:650;white-space:nowrap}
-nav button.active,.primary{background:#176336;color:white}
-.card{background:white;border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 1px 5px #183b2012}
-h2{font-size:18px;margin:4px 0 12px}h3{font-size:15px;margin:0 0 8px}
-.muted{color:#68766c;font-size:13px}.total{font-size:32px;font-weight:750;color:#176336}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ccd7ce;border-radius:9px;font:inherit;background:white;margin:5px 0 10px}
-label{font-size:13px;font-weight:650}textarea{min-height:75px}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.item{border-top:1px solid #e8eee9;padding:12px 0}.count{font-size:20px;font-weight:700;min-width:35px;text-align:center}
-button{cursor:pointer}.small{padding:7px 11px}.danger{background:#fae6e3;color:#9d2619}.pill{font-size:12px;background:#edf4ee;padding:4px 8px;border-radius:20px}
-.hidden{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
-.notice{background:#fff8df;padding:11px;border-radius:10px;font-size:13px;line-height:1.4}
-</style></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b5d">
+  <meta name="description" content="Controle local de serviços, fotografias e relatórios.">
+  <title>Meu Controle de Serviços</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-<header><h1>Meu Controle de Serviços</h1><small>Registros de trabalho • funciona offline neste aparelho</small></header>
-<main class="wrap">
-<nav>
-<button class="active" data-tab="contadores">Contadores</button><button data-tab="registros">Registros</button><button data-tab="agenda">Agenda</button><button data-tab="relatorios">Relatórios</button><button data-tab="ajustes">Backup</button>
-</nav>
-<section id="contadores">
-<div class="card"><div class="muted">Categorias cadastradas</div><div class="total" id="categoryCount">0</div><div class="muted">Os totais são separados por categoria.</div></div>
-<div class="card"><h2>Nova categoria</h2><form id="categoryForm"><label>Nome da categoria</label><input id="categoryName" required placeholder="Ex.: Sinalização vertical"><button class="btn primary">Criar categoria</button></form></div>
-<div id="categoryList"></div>
-</section>
-<section id="registros" class="hidden">
-<div class="card"><h2>Novo registro</h2>
-<form id="recordForm">
-<label>Categoria</label><select id="recordCategory" required></select>
-<label>Subcategoria / serviço</label><select id="recordSubcategory" required></select>
-<label>Data</label><input id="recordDate" type="date" required>
-<label>Rua / local</label><input id="recordStreet" placeholder="Nome da rua">
-<label>Trecho</label><input id="recordSegment" placeholder="Entre quais pontos?">
-<label>Quantidade</label><input id="recordQty" type="number" min="1" value="1" required>
-<label>Observação individual</label><textarea id="recordNote" placeholder="Detalhes deste serviço"></textarea>
-<button class="btn primary">Salvar registro</button></form></div><div id="recordList"></div>
-</section>
-<section id="agenda" class="hidden">
-<div class="card"><h2>Novo compromisso / lembrete</h2><form id="eventForm">
-<label>Data</label><input id="eventDate" type="date" required><label>Descrição</label><input id="eventTitle" required placeholder="Ex.: Instalar placas na Rua X">
-<label>Observação</label><textarea id="eventNote" placeholder="Detalhes adicionais"></textarea><button class="btn primary">Salvar lembrete</button></form>
-<p class="muted">Os lembretes ficam guardados no aparelho. Esta versão ainda não envia notificações automáticas em segundo plano.</p></div><div id="eventList"></div>
-</section>
-<section id="relatorios" class="hidden"><div class="card"><h2>Totais por categoria</h2><div id="totals"></div></div><div class="card"><h2>Exportar relatório</h2><p class="muted">Baixe os registros em CSV (abre no Excel) ou gere uma versão para imprimir/salvar como PDF.</p><div class="actions"><button class="btn primary" id="csvBtn">Exportar planilha CSV</button><button class="btn" id="printBtn">Imprimir / PDF</button></div></div></section>
-<section id="ajustes" class="hidden"><div class="card"><h2>Backup dos dados</h2><p class="muted">Faça uma cópia de segurança do cadastro, registros e agenda. Guarde o arquivo em local seguro.</p><div class="actions"><button class="btn primary" id="backupBtn">Baixar backup</button><label class="btn" style="text-align:center">Restaurar backup<input id="restoreFile" type="file" accept="application/json" hidden></label></div><p class="notice">Importante: esta primeira versão salva os dados somente neste navegador/aparelho. Login Google e sincronização na nuvem ainda precisam ser configurados.</p></div></section>
-</main>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">M</div><div><strong>Meu Controle de Serviços</strong><small>Organização e acompanhamento</small></div></div>
+  <button id="menuToggle" class="menu-toggle" aria-label="Abrir menu">☰</button>
+</header>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <button class="nav-btn active" data-view="inicio">⌂ <span>Início</span></button>
+      <button class="nav-btn" data-view="cadastro">＋ <span>Cadastrar serviço</span></button>
+      <button class="nav-btn" data-view="consulta">⌕ <span>Consultar serviços</span></button>
+      <button class="nav-btn" data-view="relatorios">▤ <span>Relatórios</span></button>
+      <button class="nav-btn" data-view="dados">⚙ <span>Dados e configurações</span></button>
+    </nav>
+    <div class="sidebar-note"><strong>Seus dados ficam neste aparelho.</strong><p>Faça backups periódicos para evitar perdas.</p></div>
+  </aside>
+
+  <main class="main">
+    <section class="view active" id="view-inicio">
+      <div class="page-heading"><div><p class="eyebrow">PAINEL GERAL</p><h1>Início</h1><p class="muted">Resumo dos serviços registrados neste aparelho.</p></div><button class="primary" data-go="cadastro">＋ Novo serviço</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Serviços registrados</span><strong id="statTotal">0</strong><small>Todos os registros</small></article>
+        <article class="stat-card"><span>Concluídos</span><strong id="statDone">0</strong><small>Status concluído</small></article>
+        <article class="stat-card"><span>Em andamento</span><strong id="statProgress">0</strong><small>Serviços em execução</small></article>
+        <article class="stat-card"><span>Valor registrado</span><strong id="statValue">R$ 0,00</strong><small>Soma dos valores informados</small></article>
+      </div>
+      <div class="panel"><div class="panel-heading"><div><h2>Serviços recentes</h2><p class="muted">Os últimos registros adicionados.</p></div><button class="text-btn" data-go="consulta">Ver todos →</button></div><div id="recentList" class="record-list empty-state">Nenhum serviço cadastrado ainda.</div></div>
+    </section>
+
+    <section class="view" id="view-cadastro">
+      <div class="page-heading"><div><p class="eyebrow">REGISTRO</p><h1 id="formTitle">Cadastrar serviço</h1><p class="muted">Preencha os dados e, se desejar, anexe fotos de antes e depois.</p></div></div>
+      <form id="serviceForm" class="panel form-panel">
+        <input type="hidden" id="recordId">
+        <div class="form-grid">
+          <label>Tipo de serviço / categoria *<input id="category" list="categoryOptions" required placeholder="Ex.: Sinalização horizontal"><datalist id="categoryOptions"></datalist></label>
+          <label>Subcategoria<input id="subcategory" list="subcategoryOptions" placeholder="Ex.: Pintura de faixa"><datalist id="subcategoryOptions"></datalist></label>
+          <label>Data do serviço *<input id="serviceDate" type="date" required></label>
+          <label>Status<select id="status"><option value="Concluído">Concluído</option><option value="Em andamento">Em andamento</option><option value="Pendente">Pendente</option></select></label>
+          <label class="span-2">Rua / avenida / endereço<input id="street" placeholder="Nome da rua, avenida ou estrada"></label>
+          <label>Bairro / localidade<input id="neighborhood" placeholder="Bairro ou comunidade"></label>
+          <label>Número / ponto de referência<input id="reference" placeholder="Número, cruzamento ou referência"></label>
+          <label>Quantidade<input id="quantity" type="number" min="0" step="any" placeholder="Ex.: 120"></label>
+          <label>Unidade<input id="unit" placeholder="Ex.: metros, placas, unidades"></label>
+          <label>Valor (R$)<input id="amount" type="number" min="0" step="0.01" placeholder="0,00"></label>
+          <label class="span-2">Descrição / observações<textarea id="description" rows="3" placeholder="Descreva o serviço realizado..."></textarea></label>
+        </div>
+        <div class="photo-section">
+          <div><h3>Fotografias do serviço</h3><p class="muted">As fotos de antes e depois ficam agrupadas neste mesmo registro.</p></div>
+          <div class="photo-columns">
+            <div class="photo-box"><div class="photo-title"><strong>ANTES</strong><span id="beforeCount">0 fotos</span></div><label class="file-label">＋ Adicionar fotos<input id="beforeFiles" type="file" accept="image/*" multiple></label><div id="beforePreview" class="photo-grid"></div></div>
+            <div class="photo-box"><div class="photo-title"><strong>DEPOIS</strong><span id="afterCount">0 fotos</span></div><label class="file-label">＋ Adicionar fotos<input id="afterFiles" type="file" accept="image/*" multiple></label><div id="afterPreview" class="photo-grid"></div></div>
+          </div>
+          <p class="hint">Dica: em celulares, o seletor de imagens pode oferecer câmera ou galeria. Fotos grandes são reduzidas para economizar espaço.</p>
+        </div>
+        <div class="form-actions"><button type="button" class="secondary" id="cancelEdit" hidden>Cancelar edição</button><button type="submit" class="primary" id="saveBtn">Salvar serviço</button></div>
+      </form>
+    </section>
+
+    <section class="view" id="view-consulta">
+      <div class="page-heading"><div><p class="eyebrow">PESQUISA</p><h1>Consultar serviços</h1><p class="muted">Pesquise e combine filtros para encontrar registros.</p></div><button class="primary" data-go="cadastro">＋ Novo serviço</button></div>
+      <div class="panel filters">
+        <label class="search-label">Busca geral<input id="searchText" placeholder="Pesquisar tipo, rua, descrição, referência..."></label>
+        <div class="filter-grid">
+          <label>Categoria<select id="filterCategory"><option value="">Todas</option></select></label>
+          <label>Status<select id="filterStatus"><option value="">Todos</option><option>Concluído</option><option>Em andamento</option><option>Pendente</option></select></label>
+          <label>Data inicial<input id="dateFrom" type="date"></label>
+          <label>Data final<input id="dateTo" type="date"></label>
+          <label>Localidade<input id="filterNeighborhood" placeholder="Bairro / localidade"></label>
+          <label>Ordenar por<select id="sortOrder"><option value="newest">Mais recentes</option><option value="oldest">Mais antigos</option><option value="valueHigh">Maior valor</option><option value="valueLow">Menor valor</option></select></label>
+        </div>
+        <div class="filter-actions"><button id="clearFilters" class="secondary">Limpar filtros</button><button id="exportSelection" class="secondary">PDF dos selecionados</button><span id="resultSummary" class="muted"></span></div>
+      </div>
+      <div class="panel"><div class="panel-heading"><h2>Resultados</h2><label class="check-all"><input type="checkbox" id="selectAll"> Selecionar todos</label></div><div id="resultsList" class="record-list empty-state">Nenhum registro encontrado.</div></div>
+    </section>
+
+    <section class="view" id="view-relatorios">
+      <div class="page-heading"><div><p class="eyebrow">DOCUMENTOS</p><h1>Relatórios</h1><p class="muted">Monte um relatório para imprimir ou salvar em PDF.</p></div></div>
+      <div class="panel">
+        <h2>Configurar relatório</h2>
+        <div class="filter-grid report-grid">
+          <label>Título do relatório<input id="reportTitle" value="Relatório de serviços realizados"></label>
+          <label>Categoria<select id="reportCategory"><option value="">Todas as categorias</option></select></label>
+          <label>Data inicial<input id="reportFrom" type="date"></label>
+          <label>Data final<input id="reportTo" type="date"></label>
+          <label>Responsável<input id="reportResponsible" placeholder="Nome do responsável (opcional)"></label>
+          <label>Setor / secretaria<input id="reportDepartment" placeholder="Setor ou secretaria (opcional)"></label>
+          <label class="span-2">Município<input id="reportCity" placeholder="Município (opcional)"></label>
+        </div>
+        <div class="checkbox-row"><label><input type="checkbox" id="includePhotos" checked> Incluir fotografias</label><label><input type="checkbox" id="includeDescription" checked> Incluir descrições</label><label><input type="checkbox" id="includeValues" checked> Incluir valores</label></div>
+        <div class="form-actions"><button id="generateReport" class="primary">Gerar / imprimir PDF</button><button id="exportCsv" class="secondary">Exportar planilha CSV</button></div>
+        <p class="hint">Ao escolher “Gerar / imprimir PDF”, use a opção “Salvar como PDF” na janela de impressão do aparelho.</p>
+      </div>
+      <div class="panel"><h2>Prévia dos dados</h2><div id="reportPreview" class="muted">A prévia será atualizada ao gerar o relatório.</div></div>
+    </section>
+
+    <section class="view" id="view-dados">
+      <div class="page-heading"><div><p class="eyebrow">PREFERÊNCIAS E SEGURANÇA</p><h1>Dados e configurações</h1><p class="muted">Gerencie suas categorias e faça cópias de segurança.</p></div></div>
+      <div class="panel">
+        <h2>Backup completo</h2><p class="muted">O arquivo inclui os registros e as fotografias. Guarde-o em outro local para poder restaurar em outro celular.</p>
+        <div class="backup-actions"><button id="backupBtn" class="primary">↓ Fazer backup completo</button><label class="secondary file-label">Restaurar backup<input type="file" id="restoreFile" accept=".json,application/json"></label></div>
+        <p class="hint">A restauração substitui os registros atualmente salvos neste aparelho. Faça um backup antes, se quiser manter os dados atuais.</p>
+      </div>
+      <div class="panel">
+        <h2>Categorias e subcategorias</h2><p class="muted">Cadastre nomes que poderão ser usados nos registros.</p>
+        <form id="categoryForm" class="inline-form"><input id="newCategory" required placeholder="Nome da categoria"><input id="newSubcategory" placeholder="Subcategoria (opcional)"><button class="primary" type="submit">Adicionar</button></form>
+        <div id="categoryList" class="category-list"></div>
+      </div>
+      <div class="panel danger-panel"><h2>Apagar todos os dados</h2><p class="muted">Remove permanentemente registros, fotografias e categorias deste navegador.</p><button id="deleteAll" class="danger">Apagar todos os dados</button></div>
+      <p class="storage-note" id="storageNote">Armazenamento local ativo.</p>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<dialog id="detailDialog" class="detail-dialog"><div class="dialog-head"><h2>Detalhes do serviço</h2><button id="closeDialog" class="icon-btn" aria-label="Fechar">×</button></div><div id="detailContent"></div><div class="dialog-actions"><button id="detailEdit" class="primary">Editar</button><button id="detailDelete" class="danger">Excluir</button></div></dialog>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
